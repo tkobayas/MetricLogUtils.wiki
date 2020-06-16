@@ -1,1 +1,2 @@
-Welcome to the PerfLogUtils wiki!
+* [How ro use PerfLogUtils](https://github.com/tkobayas/PerfLogUtils/wiki/How-ro-use-PerfLogUtils)
+* [Performance downgrade by enabling PerfLogUtils](https://github.com/tkobayas/PerfLogUtils/wiki/Performance-downgrade-by-enabling-PerfLogUtils)
