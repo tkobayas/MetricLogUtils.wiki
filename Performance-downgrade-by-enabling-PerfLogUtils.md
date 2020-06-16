@@ -1,7 +1,7 @@
 This benchmark is to check if/how PerfLogUtils introduce performance downgrade. Rules use lots of join.
 https://github.com/tkobayas/PerfLogUtils/tree/master/benchmark/kie-benchmarks/drools-benchmarks
 
-## 7.39.0.Final vs 7.40.0-SNAPSHOT (after merging PerfLogUtils)
+## 7.40.0-SNAPSHOT vs 7.40.0-SNAPSHOT-perf (after merging PerfLogUtils PR)
 If you don't enable PerfLogUtils (default), you wouldn't see performance difference. In other words, PerfLogUtils commit shouldn't introduce performance downgrade.
 
 result
