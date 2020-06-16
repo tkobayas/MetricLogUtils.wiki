@@ -1,1 +1,1 @@
-Use index in the right pane
+Use page index in the right pane
