@@ -59,7 +59,7 @@ Also `dumpAssociatedRules()` dumps a list of constraints with associated rules. 
 ```
 
 ### Enable performance logging
-You can enable PerfLogUtils by system property (`drools.performance.logger.enabled`) or static method `PerfLogUtils.setEnabled(true)`. Note that you should also enable trace level logging for `org.drools.core.util.PerfLogUtils`.
+You can enable PerfLogUtils by system property (`-Ddrools.performance.logger.enabled=true`) or static method `PerfLogUtils.setEnabled(true)`. Note that you should also enable trace level logging for `org.drools.core.util.PerfLogUtils`.
 ```
   <logger name="org.drools.core.util.PerfLogUtils" level="trace"/>
 ```
