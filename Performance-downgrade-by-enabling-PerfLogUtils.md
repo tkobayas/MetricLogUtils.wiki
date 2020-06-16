@@ -1,4 +1,5 @@
 This benchmark is to check if/how PerfLogUtils introduce performance downgrade. Rules use lots of join.
+
 https://github.com/tkobayas/PerfLogUtils/tree/master/benchmark/kie-benchmarks/drools-benchmarks
 
 ## 7.40.0-SNAPSHOT vs 7.40.0-SNAPSHOT-perf (after merging PerfLogUtils PR)
