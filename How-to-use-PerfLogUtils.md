@@ -40,7 +40,7 @@ Firstly, this example dumps Rete nodes for later reference.
   [ObjectTypeNode(2)::EntryPoint::DEFAULT objectType=[ClassObjectType class=org.drools.core.reteoo.InitialFactImpl] expiration=-1ms ] on Partition(MAIN)
 ```
 
-Also `dumpAssociatedRules()` dumps a list of constraints with associated rules. It will help you to find related rules from a problematic constraint/node.
+Also `dumpAssociatedRules()` dumps a list of nodes with associated rules. It will help you to find related rules from a problematic constraint/node.
 
 ```
         reteDumper.dumpAssociatedRules(kbase);
