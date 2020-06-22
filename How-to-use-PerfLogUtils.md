@@ -121,4 +121,4 @@ result.size() = 100
 ```
 Now we get additional 35% performance gain :)
 
-**NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you may also want to analyze performance log of long-run test.**
+**NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you can also analyze performance log of long-run test.**
