@@ -64,7 +64,7 @@ You can enable PerfLogUtils by system property (`-Ddrools.performance.logger.ena
   <logger name="org.drools.core.util.PerfLogUtils" level="trace"/>
 ```
 ### Analysis: Locate a suspicious rule
-`JoinTest` insert 10 `Customer` objects and 100 `Order` objects per `Customer` (So 1000 `Order` in total).
+`JoinTest` inserts 10 `Customer` objects and 100 `Order` objects per `Customer` (So 1000 `Order` in total).
 
 When you run `JoinTest`, you will see logs like this:
 ```
