@@ -23,7 +23,7 @@ You can enable PerfLogUtils by system property (`-Ddrools.performance.logger.ena
 ```
   <logger name="org.drools.core.util.PerfLogUtils" level="trace"/>
 ```
-Note that the performance logging is not for production environment. You should use this in your test environment when you want to analyze/detect the bottle-neck.
+Note that the performance logging is not for production environment. You should use this in your test environment when you want to analyze/detect a bottle-neck.
 
 ### ReteDumper
 Firstly, this example dumps Rete nodes for later reference.
