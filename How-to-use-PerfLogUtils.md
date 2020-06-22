@@ -83,7 +83,7 @@ You find that `[ AccumulateNode(8) ], evalCount:4999500, elapsedMicro:2172836` i
 Let's go back to `dumpAssociatedRules()` output. `[ AccumulateNode(8) ]` is associated to a rule `[Collect expensive orders combination]`. So we should review the rule. You may quickly find what's wrong in the rule but the log will help further.
 
 ### Analysis: Get more hints
-If `evalCount` is unusually large, we should look at the previous node's log. It's `[JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:95553`. Accumulate is evaluated for every $o1/$o2 combination which the `JoinNode` produced. Okay, that's wrong. This accumulate is just to calculate max price of orders of a customer. So you should evaluate it just once. Let's move it right after `$c : Customer()`.
+If `evalCount` is unusually large, we should look at the previous node's log. It's `[JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:95553`. Accumulate is evaluated for every $o1/$o2 combination which the `JoinNode` produced. Okay, that's wrong. This accumulate is just to calculate max price of orders of a customer. So you should evaluate it just once per customer. Let's move it right after `$c : Customer()`.
 ```
   when
     $c : Customer()
@@ -121,4 +121,4 @@ result.size() = 100
 ```
 Now we get additional 35% performance gain :)
 
-**NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you may also analyze performance log of long-run test.**
+**NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you may also want to analyze performance log of long-run test.**
