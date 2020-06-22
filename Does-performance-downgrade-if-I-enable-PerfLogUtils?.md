@@ -15,7 +15,7 @@ org.drools.benchmarks.session.FireOnlyWithJoinsBenchmark.test	ss	1	2500	28.80210
 ```
 
 ## disabled vs enabled
-If you enable PerfLogUtils, there would be some performance downgrade. It depends on your rules but with the benchmark, it's less than 3%. It wouldn't likely interfere your performance analysis. Of course, you shouldn't enable PerfLogUtils in production.
+If you enable PerfLogUtils, there would be a slight performance downgrade. It depends on your rules but with the benchmark, it's less than 3%. It wouldn't likely interfere your performance analysis. Of course, you shouldn't enable PerfLogUtils in production.
 
 ```
 Benchmark							Mode	Threads	Samples	Score		Score Error (99.9%)	Unit	Param: factsNr	Param: joinsNr	Param: perfLog	Param: rulesNr
