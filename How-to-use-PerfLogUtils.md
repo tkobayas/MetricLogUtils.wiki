@@ -17,6 +17,14 @@ rule "Collect expensive orders combination"
     ...
 end
 ```
+
+### Enable performance logging
+You can enable PerfLogUtils by system property (`-Ddrools.performance.logger.enabled=true`) or static method `PerfLogUtils.setEnabled(true)`. Note that you should also enable trace level logging for `org.drools.core.util.PerfLogUtils`.
+```
+  <logger name="org.drools.core.util.PerfLogUtils" level="trace"/>
+```
+Note that the performance logging is not for production environment. You should use this in your test environment when you want to analyze/detect the bottle-neck.
+
 ### ReteDumper
 Firstly, this example dumps Rete nodes for later reference.
 
@@ -58,11 +66,6 @@ Also `dumpAssociatedRules()` dumps a list of nodes with associated rules. It wil
 [JoinNode(6) - [ClassObjectType class=com.sample.Order]] : [Collect expensive orders combination]
 ```
 
-### Enable performance logging
-You can enable PerfLogUtils by system property (`-Ddrools.performance.logger.enabled=true`) or static method `PerfLogUtils.setEnabled(true)`. Note that you should also enable trace level logging for `org.drools.core.util.PerfLogUtils`.
-```
-  <logger name="org.drools.core.util.PerfLogUtils" level="trace"/>
-```
 ### Analysis: Locate a suspicious rule
 `JoinTest` inserts 10 `Customer` objects and 100 `Order` objects per `Customer` (So 1000 `Order` in total).
 
