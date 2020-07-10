@@ -1,8 +1,8 @@
-If you enable PerfLogUtils, it will log constraint evaluation count and elapsed time on Phreak Nodes. It will help you find a bottle-neck in your rules.
+If you enable MetricLogUtils, it will log constraint evaluation count and elapsed time on Phreak Nodes. It will help you find a bottle-neck in your rules.
 
 ## Example use case
 
-https://github.com/tkobayas/PerfLogUtils/tree/master/use-cases/use-case-join
+https://github.com/tkobayas/MetricLogUtils/tree/master/use-cases/use-case-join
 
 You may quickly notice that this rule is badly written. But imagine that you have thousands of rules and they are more complex. It would be difficult to find a **suspicious** rule just by reviewing.
 ```
@@ -19,9 +19,9 @@ end
 ```
 
 ### Enable performance logging
-You can enable PerfLogUtils by system property (`-Ddrools.performance.logger.enabled=true`) or static method `PerfLogUtils.setEnabled(true)`. Note that you should also enable trace level logging for `org.drools.core.util.PerfLogUtils`.
+You can enable MetricLogUtils by system property (`-Ddrools.metric.logger.enabled=true`). Note that you should also enable trace level logging for `org.drools.metric.util.MetricLogUtils`.
 ```
-  <logger name="org.drools.core.util.PerfLogUtils" level="trace"/>
+  <logger name="org.drools.metric.util.MetricLogUtils" level="trace"/>
 ```
 Note that the performance logging is not for production environment. You should use this in your test environment when you want to analyze/detect a bottle-neck.
 
