@@ -18,12 +18,12 @@ rule "Collect expensive orders combination"
 end
 ```
 
-### Enable performance logging
+### Enable metric logging
 You can enable MetricLogUtils by system property (`-Ddrools.metric.logger.enabled=true`). Note that you should also enable trace level logging for `org.drools.metric.util.MetricLogUtils`.
 ```
   <logger name="org.drools.metric.util.MetricLogUtils" level="trace"/>
 ```
-Note that the performance logging is not for production environment. You should use this in your test environment when you want to analyze/detect a bottle-neck.
+Note that the metric logging is not for production environment. You should use this in your test environment when you want to analyze/detect a bottle-neck.
 
 ### ReteDumper
 Firstly, this example dumps Rete nodes for later reference.
@@ -121,4 +121,4 @@ result.size() = 100
 ```
 Now we get additional 35% performance gain :)
 
-**NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you can also analyze performance log of long-run test.**
+**NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you can also analyze metric log of long-run test.**
