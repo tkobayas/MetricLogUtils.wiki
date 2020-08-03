@@ -7,6 +7,6 @@ When you enable MetricLogUtils, there would be a slight performance downgrade. I
 
 ```
 Benchmark                        (factsNr)  (joinsNr)  (metric)  (rulesNr)  Mode   Cnt   Score   Error  Units
-FireOnlyWithJoinsBenchmark.test         15          3      true         32    ss  1000  25.341 ± 0.209  ms/op
-FireOnlyWithJoinsBenchmark.test         15          3     false         32    ss  1000  25.639 ± 0.201  ms/op
+FireOnlyWithJoinsBenchmark.test         15          3      true         32    ss  2500  30.660 ± 0.251  ms/op
+FireOnlyWithJoinsBenchmark.test         15          3     false         32    ss  2500  30.310 ± 0.306  ms/op
 ```
