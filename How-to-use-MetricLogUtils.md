@@ -81,19 +81,19 @@ Also `dumpAssociatedRules()` dumps a list of nodes with associated rules. It wil
 
 When you run `JoinTest`, you will see logs like this:
 ```
-2020-06-16 14:26:21,596 [main] TRACE [JoinNode(6) - [ClassObjectType class=com.sample.Order]], evalCount:1000, elapsedMicro:5962
-2020-06-16 14:26:21,693 [main] TRACE [JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:95553
-2020-06-16 14:26:23,866 [main] TRACE [ AccumulateNode(8) ], evalCount:4999500, elapsedMicro:2172836
-2020-06-16 14:26:23,885 [main] TRACE [EvalConditionNode(9)]: cond=com.sample.Rule_Collect_expensive_orders_combination930932360Eval1Invoker@ee2a6922], evalCount:49500, elapsedMicro:18787
-  -> elapsed time (ms) : 2337
+2020-08-03 12:27:47,592 [main] TRACE [JoinNode(6) - [ClassObjectType class=com.sample.Order]], evalCount:1000, elapsedMicro:7654
+2020-08-03 12:27:47,799 [main] TRACE [JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:205274
+2020-08-03 12:27:49,077 [main] TRACE [ AccumulateNode(8) ], evalCount:4950000, elapsedMicro:1277578
+2020-08-03 12:27:49,114 [main] TRACE [EvalConditionNode(9)]: cond=com.sample.Rule_Collect_expensive_orders_combination930932360Eval1Invoker@ee2a6922], evalCount:49500, elapsedMicro:36368
+  -> elapsed time (ms) : 1596
 result.size() = 100
 ```
-You find that `[ AccumulateNode(8) ], evalCount:4999500, elapsedMicro:2172836` is outstanding.
+You find that `[ AccumulateNode(8) ], evalCount:4950000, elapsedMicro:1277578` is outstanding.
 
 Let's go back to `dumpAssociatedRules()` output. `[ AccumulateNode(8) ]` is associated to a rule `[Collect expensive orders combination]`. So we should review the rule. You may quickly find what's wrong in the rule but the log will help further.
 
 ### Analysis: Get more hints
-If `evalCount` is unusually large, we should look at the previous node's log. It's `[JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:95553`. Accumulate is evaluated for every $o1/$o2 combination which the `JoinNode` produced. Okay, that's wrong. This accumulate is just to calculate max price of orders of a customer. So you should evaluate it just once per customer. Let's move it right after `$c : Customer()`.
+If `evalCount` is unusually large, we should look at the previous node's log. It's `[JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:205274`. Accumulate is evaluated for every $o1/$o2 combination which the `JoinNode` produced. Okay, that's wrong. This accumulate is just to calculate max price of orders of a customer. So you should evaluate it just once per customer. Let's move it right after `$c : Customer()`.
 ```
   when
     $c : Customer()
@@ -104,14 +104,14 @@ If `evalCount` is unusually large, we should look at the previous node's log. It
 ```
 Then, run again.
 ```
-2020-06-16 14:28:26,864 [main] TRACE [ AccumulateNode(6) ], evalCount:1010, elapsedMicro:11722
-2020-06-16 14:28:26,869 [main] TRACE [JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:1000, elapsedMicro:3090
-2020-06-16 14:28:26,957 [main] TRACE [JoinNode(8) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:87493
-2020-06-16 14:28:26,975 [main] TRACE [EvalConditionNode(9)]: cond=com.sample.Rule_Collect_expensive_orders_combination930932360Eval1Invoker@ee2a6922], evalCount:49500, elapsedMicro:17496
-  -> elapsed time (ms) : 167
+2020-08-03 12:27:17,551 [main] TRACE [ AccumulateNode(6) ], evalCount:1000, elapsedMicro:16533
+2020-08-03 12:27:17,557 [main] TRACE [JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:1000, elapsedMicro:3954
+2020-08-03 12:27:17,742 [main] TRACE [JoinNode(8) - [ClassObjectType class=com.sample.Order]], evalCount:100000, elapsedMicro:184526
+2020-08-03 12:27:17,764 [main] TRACE [EvalConditionNode(9)]: cond=com.sample.Rule_Collect_expensive_orders_combination930932360Eval1Invoker@ee2a6922], evalCount:49500, elapsedMicro:21321
+  -> elapsed time (ms) : 285
 result.size() = 100
 ```
-Okay, it's much faster (AccumulateNode's `evalCount:1010` is right. It has to evaluate 100 orders per customer anyway). But don't you want further improvement? `[JoinNode(8)] evalCount:100000` and `[EvalConditionNode(9)] evalCount:49500` still look significant. This "100000" suggests that cross-product is happening (remember that 100 `Order` objects are inserted per `Customer`). Remind the golden rule "List the most restrictive rule conditions first". This constraint `($o1.getPrice() > ($maxPrice - 50))` is very restrictive so we should evaluate it earlier. Also note that field constraint is preferred over `eval()` because field constraint will have more chance to get optimized by engine.
+Okay, it's much faster (AccumulateNode's `evalCount:1000` is right. It has to evaluate 100 orders per customer anyway). But don't you want further improvement? `[JoinNode(8)] evalCount:100000` and `[EvalConditionNode(9)] evalCount:49500` still look significant. This "100000" suggests that cross-product is happening (remember that 100 `Order` objects are inserted per `Customer`). Remind the golden rule "List the most restrictive rule conditions first". This constraint `($o1.getPrice() > ($maxPrice - 50))` is very restrictive so we should evaluate it earlier. Also note that field constraint is preferred over `eval()` because field constraint will have more chance to get optimized by engine.
 
 So finally, the rule is:
 ```
@@ -123,12 +123,12 @@ So finally, the rule is:
 ```
 Then, run again.
 ```
-2020-06-16 14:29:18,673 [main] TRACE [ AccumulateNode(6) ], evalCount:1010, elapsedMicro:11680
-2020-06-16 14:29:18,707 [main] TRACE [JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:1000, elapsedMicro:31791
-2020-06-16 14:29:18,725 [main] TRACE [JoinNode(8) - [ClassObjectType class=com.sample.Order]], evalCount:5000, elapsedMicro:18358
-  -> elapsed time (ms) : 108
+2020-08-03 12:25:47,304 [main] TRACE [ AccumulateNode(6) ], evalCount:1000, elapsedMicro:17837
+2020-08-03 12:25:47,395 [main] TRACE [JoinNode(7) - [ClassObjectType class=com.sample.Order]], evalCount:1000, elapsedMicro:89392
+2020-08-03 12:25:47,429 [main] TRACE [JoinNode(8) - [ClassObjectType class=com.sample.Order]], evalCount:5000, elapsedMicro:33830
+  -> elapsed time (ms) : 195
 result.size() = 100
 ```
-Now we get additional 35% performance gain :)
+Now we get additional 32% performance gain :)
 
 **NOTE: This example test doesn't do "warm-up" so the measured time (= first-run) is quite slower than long-run average time (Drools engine does lots of optimization during long-run). This procedure is still valid to improve ineffective rules but you can also analyze metric log of long-run test.**
