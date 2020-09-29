@@ -1,4 +1,4 @@
-This feature is available since Drools 7.41.0.Final
+This feature is available since Drools 7.41.0.Final by introducing a new module `drools-metric`
 
 If you enable MetricLogUtils, it will log constraint evaluation count and elapsed time on Phreak Nodes. It will help you find a bottle-neck in your rules.
 
