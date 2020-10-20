@@ -29,7 +29,9 @@ Firstly, add `drools-metric` dependency to your project.
     </dependency>
 ```
 
-Then you can enable MetricLogUtils by system property (`-Ddrools.metric.logger.enabled=true`). Note that you should also enable trace level logging for `org.drools.metric.util.MetricLogUtils`.
+Then you can enable MetricLogUtils by system property (`-Ddrools.metric.logger.enabled=true`). You can optionally configure logging threshold with microseconds (`-Ddrools.metric.logger.threshold=10`). Default is 500.
+
+You should also enable trace level logging for `org.drools.metric.util.MetricLogUtils`.
 ```
   <logger name="org.drools.metric.util.MetricLogUtils" level="trace"/>
 ```
