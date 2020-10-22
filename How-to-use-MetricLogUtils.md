@@ -113,7 +113,7 @@ Then, run again.
   -> elapsed time (ms) : 285
 result.size() = 100
 ```
-Okay, it's much faster (AccumulateNode's `evalCount:1000` is right. It has to evaluate 100 orders per customer anyway). But don't you want further improvement? `[JoinNode(8)] evalCount:100000` and `[EvalConditionNode(9)] evalCount:49500` still look significant. This "100000" suggests that cross-product is happening (remember that 100 `Order` objects are inserted per `Customer`). Remind the golden rule "List the most restrictive rule conditions first". This constraint `($o1.getPrice() > ($maxPrice - 50))` is very restrictive so we should evaluate it earlier. Also note that field constraint is preferred over `eval()` because field constraint will have more chance to get optimized by engine.
+Okay, it's much faster (AccumulateNode's `evalCount:1000` is right. It has to evaluate 100 orders per customer anyway). But don't you want further improvement? `[JoinNode(8)] evalCount:100000` and `[EvalConditionNode(9)] evalCount:49500` still look significant. This "100000" suggests that cross-product is happening (remember that 100 `Order` objects are inserted per `Customer`). Remind the golden rule **"List the most restrictive rule conditions first"**. This constraint `($o1.getPrice() > ($maxPrice - 50))` is very restrictive so we should evaluate it earlier. Also note that field constraint is preferred over `eval()` because field constraint will have more chance to get optimized by engine.
 
 So finally, the rule is:
 ```
