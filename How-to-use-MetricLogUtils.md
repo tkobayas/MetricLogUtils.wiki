@@ -29,7 +29,7 @@ Firstly, add `drools-metric` dependency to your project.
     </dependency>
 ```
 
-**NOTE: You can use drools-metric with kie-server by dropping drools-metric-xxx.jar (you can find it in public maven repo) into kie-server.war/WEB-INF/lib. In this case, please test with single thread (multi-threads will confuse your analysis). I recommend to test with standalone java though.**
+**NOTE:** _You can use drools-metric with kie-server by dropping drools-metric-xxx.jar (you can find it in public maven repo) into kie-server.war/WEB-INF/lib. In this case, please test with single thread (multi-threads will confuse your analysis). I recommend to test with standalone java like this example though._
 
 Then you can enable MetricLogUtils by system property (`-Ddrools.metric.logger.enabled=true`). You can optionally configure logging threshold with microseconds (`-Ddrools.metric.logger.threshold=100`). Default is 500.
 
